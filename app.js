@@ -6,7 +6,7 @@ function model(d,t){const control=.5*t,test=control*Math.exp(-.8*30/(d+1)*t/72);
 function roots(length){
  const f=Math.max(0,Math.min(70,length))/70;
  const smooth=x=>{const t=Math.max(0,Math.min(1,x));return t*t*(3-2*t);};
- // All roots retain their identity. Branches lengthen continuously into a lattice.
+ // All roots retain their identity
  let paths='';
  for(let i=0;i<13;i++){
   const x=94+i*2.2,sway=(i-6)*3.2;
@@ -43,7 +43,7 @@ $('compare').addEventListener('click',history);$('historyBack').addEventListener
 $('export').addEventListener('click',()=>{const rows=[['ROOTS ARCADE — RESULTADOS FICTÍCIOS'],['Diluição','Tempo (h)','Crescimento controle (mm)','Crescimento mistura (mm)','Redução simulada (%)'],...records.map(r=>['1:'+r.dilution,r.duration,format(r.control),format(r.test),format(100*(1-r.test/r.control))])];const csv='\uFEFF'+rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='roots-arcade-hipoteses.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 function help(){returnFocus=document.activeElement;$('about').showModal();if(active&&!active.paused)$('pause').click();}['help','science'].forEach(id=>$(id).addEventListener('click',help));$('close').addEventListener('click',()=>$('about').close());$('about').addEventListener('close',()=>returnFocus?.focus());document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();if(active){cancelAnimationFrame(raf);active=null;}show('welcome');});document.addEventListener('visibilitychange',()=>{if(!active||active.paused)return;if(document.hidden)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(tick);}});labels();$('steps').hidden=true;
 
-// Explicação em páginas, sem uma janela longa com rolagem.
+
 const helpPages=[`<div class="eyebrow">ENTENDA O EXPERIMENTO</div><h2>Um laboratório para fazer perguntas.</h2><p><i>Allium cepa</i> é o nome científico da cebola. Suas raízes podem ser usadas para investigar efeitos de substâncias sobre o crescimento.</p><h3>Por que uma cebola em água?</h3><p>Ela é o controle: a referência para comparar com o grupo exposto à mistura.</p>`,`<div class="eyebrow">MODELO DIDÁTICO</div><h2>Uma hipótese, não uma medição.</h2><p>Os números e o crescimento são fictícios. O modelo supõe que maior concentração e maior exposição reduzem o crescimento em relação ao controle.</p><p>Ele não foi calibrado com os resultados da pesquisa. Não permite avaliar uma marca nem prever efeitos em rios.</p>`,`<div class="eyebrow">REGRA DO MODELO</div><h2>Como os números são calculados?</h2><p>As raízes começam com 10 mm. O controle cresce 0,5 × horas.</p><p>Na mistura, esse crescimento é multiplicado por exp[−0,8 × 30/(d + 1) × horas/72]. A letra d representa as partes de água.</p><p>Não há variação biológica nem validação estatística.</p>`,`<div class="eyebrow">DA SIMULAÇÃO À PESQUISA</div><h2>Continue investigando.</h2><p>O artigo de referência avaliou cremes dentais em indicadores aquático e terrestre.</p><p>No ensaio com cebolas, usou diluição 1:30 por 72 horas. As outras combinações do jogo são explorações hipotéticas.</p><a href="https://doi.org/10.21577/0100-4042.20240078" target="_blank" rel="noopener">Consultar o artigo científico</a>`];
 let helpPage=0;
 const helpBody=document.createElement('div');helpBody.className='help-page';const helpNav=document.createElement('div');helpNav.className='help-nav';
@@ -80,7 +80,7 @@ document.addEventListener('visibilitychange',()=>{if($('splash').hidden||!openin
 
 
 
-// Title, typed explanation, then instructions, without moving the layout.
+
 let introTimers=[];
 const introductionText='Neste laboratório virtual, vamos observar como diferentes concentrações de uma mistura de creme dental podem afetar o crescimento de raízes.';
 function cancelIntroduction(){introTimers.forEach(clearTimeout);introTimers=[];}
