@@ -1,9 +1,9 @@
 # Roots Arcade
 
-Laboratório virtual educativo para explorar hipóteses sobre crescimento de raízes de cebola em diferentes concentrações de uma mistura de creme dental.
+Laboratório virtual educativo para explorar hipóteses sobre o crescimento de raízes de cebola em diferentes concentrações de uma mistura de creme dental.
 
-Os resultados da simulação são fictícios e não substituem os dados de uma pesquisa experimental.
+Jogue em https://tarlei-santos.github.io/roots-arcade/
 
-Site estático: HTML, CSS e JavaScript. Para executar, abra index.html em um navegador ou publique no GitHub Pages a partir da branch main, pasta raiz.
+Os resultados são hipotéticos e não substituem dados de pesquisa experimental.
 
-A pasta versao-estavel preserva uma versão anterior aprovada do jogo.
+Versão final em HTML, CSS e JavaScript, publicada pelo GitHub Pages a partir da branch main, pasta raiz.
